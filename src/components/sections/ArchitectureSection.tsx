@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Play, Square, Workflow } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { RotateCw } from 'lucide-react';
 import { PIPELINE_STAGES } from '../../data/portfolioData';
 import {
   CASCADE_VIEWPORT,
@@ -11,34 +11,34 @@ import {
 } from '../motion/CascadePrimitives';
 import { CodeBlock } from '../ui/CodeBlock';
 
+const AUTO_CYCLE_MS = 3600;
+
 export const ArchitectureSection: React.FC = () => {
+  const explorerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(explorerRef, { amount: 0.2 });
+  const reduceMotion = useReducedMotion();
+
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isSimulating, setIsSimulating] = useState<boolean>(false);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isManuallyPaused, setIsManuallyPaused] = useState<boolean>(false);
 
   const currentStage = PIPELINE_STAGES[activeIndex] ?? PIPELINE_STAGES[0];
+  const isAutoPlaying =
+    isInView && !isHovered && !isManuallyPaused && !reduceMotion;
 
   useEffect(() => {
-    if (!isSimulating) return;
+    if (!isAutoPlaying) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % PIPELINE_STAGES.length);
-    }, 1700);
+    }, AUTO_CYCLE_MS);
 
     return () => window.clearInterval(timer);
-  }, [isSimulating]);
+  }, [isAutoPlaying]);
 
   const handleStageSelect = (index: number) => {
-    setIsSimulating(false);
     setActiveIndex(index);
-  };
-
-  const toggleSimulation = () => {
-    setIsSimulating((prev) => {
-      if (!prev) {
-        setActiveIndex(0);
-      }
-      return !prev;
-    });
+    setIsManuallyPaused(true);
   };
 
   return (
@@ -47,56 +47,15 @@ export const ArchitectureSection: React.FC = () => {
       chapterNumber="04"
       chapterLabel="Request Cascade"
       title="How a Request Flows Through My .NET Architecture"
-      subtitle="Select any stage or simulate an end-to-end request cascade—from Brotli ingress and JWT validation down to scoped domain services, hybrid EF Core + Dapper persistence, and Sentry/NLog telemetry."
+      subtitle="Watch a request flow automatically across every backend layer—hover or click any stage to pause and inspect its C# implementation at your own pace."
     >
-      {/* Simulation Control Bar */}
-      <motion.div
-        variants={cascadeContainerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={CASCADE_VIEWPORT}
-        className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface/85 px-4 py-3.5 shadow-sm theme-surface sm:px-5"
-      >
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent">
-            <Workflow className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="font-display text-sm font-bold text-ink sm:text-base">
-              Interactive ASP.NET Core Request Pipeline
-            </div>
-            <div className="font-mono text-xs text-ink-secondary">
-              Stage {currentStage.step} / 0{PIPELINE_STAGES.length} ·{' '}
-              <span className="text-accent">{currentStage.title}</span>
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={toggleSimulation}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm ${
-            isSimulating
-              ? 'border border-rose-500/40 bg-rose-500/15 text-rose-500 dark:text-rose-300'
-              : 'bg-accent text-white shadow-glow'
-          }`}
-        >
-          {isSimulating ? (
-            <>
-              <Square className="h-3.5 w-3.5 fill-current" />
-              <span>Stop Cascade</span>
-            </>
-          ) : (
-            <>
-              <Play className="h-3.5 w-3.5 fill-current" />
-              <span>Simulate Request Cascade</span>
-            </>
-          )}
-        </button>
-      </motion.div>
-
       {/* Split Cascade Explorer */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div
+        ref={explorerRef}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8"
+      >
         {/* Left: Vertical Interactive Stage Nodes */}
         <motion.div
           variants={cascadeContainerVariants}
@@ -118,7 +77,7 @@ export const ArchitectureSection: React.FC = () => {
                 type="button"
                 variants={cascadeItemVariants}
                 onClick={() => handleStageSelect(idx)}
-                className={`group relative flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors theme-surface ${
+                className={`group relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left transition-colors theme-surface ${
                   isSelected
                     ? 'border-accent/60 bg-surface shadow-panel'
                     : 'border-line bg-surface/70 hover:border-accent/35 hover:bg-surface'
@@ -155,6 +114,20 @@ export const ArchitectureSection: React.FC = () => {
                     {stage.layer}
                   </div>
                 </div>
+
+                {isSelected && isAutoPlaying && (
+                  <motion.span
+                    key={`progress-${currentStage.id}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{
+                      duration: AUTO_CYCLE_MS / 1000,
+                      ease: 'linear',
+                    }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400"
+                  />
+                )}
               </motion.button>
             );
           })}
@@ -171,9 +144,29 @@ export const ArchitectureSection: React.FC = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-                    Stage {currentStage.step} · {currentStage.layer}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                      Stage {currentStage.step} · {currentStage.layer}
+                    </span>
+
+                    {isManuallyPaused ? (
+                      <button
+                        type="button"
+                        onClick={() => setIsManuallyPaused(false)}
+                        className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent/50 hover:text-accent theme-surface"
+                      >
+                        <RotateCw className="h-3 w-3" />
+                        <span>Resume auto</span>
+                      </button>
+                    ) : (
+                      isAutoPlaying && (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                          <span>Auto</span>
+                        </span>
+                      )
+                    )}
+                  </div>
                   <h3 className="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">
                     {currentStage.title}
                   </h3>
