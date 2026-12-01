@@ -53,7 +53,7 @@ Designed as a **single-page cascade presentation**, every chapter flows sequenti
 - **04 · Request Cascade (`#architecture`)**: Interactive 6-stage ASP.NET Core request lifecycle simulator (`Ingress & Compression` → `JWT & Exception Middleware` → `Controllers & SignalR Hubs` → `Scoped Domain Services` → `Hybrid EF Core + Dapper` → `SQL Server & Telemetry`) with auto-play mode and sticky C# code inspection.
 - **05 · Career & Credentials (`#experience`)**: Scroll-linked timeline spine (`useScroll` + `useTransform`) presenting remote engineering experience (**Alutel Mobility**, **Alianza Capitales**, **Independent / Freelance**), **Computer Science Engineering** education, verifiable **EF SET B2** certification, and languages.
 - **06 · Selected Work (`#projects`)**: Flagship architectural case study (`MangaProjectApi`), 2×2 project grid (`Yuplon Backend Platform`, `CobSoft LMS`, `Manga Site Client`, and an interactive **EF Core + Dapper Hybrid Pattern** modal), plus multi-layer system flow diagramming.
-- **07 · Connect (`#contact`)**: Inline contact hub with one-click email copying (primary and alternate), direct social cards, and an interactive message composer generating structured `mailto:` drafts with clipboard fallback.
+- **07 · Connect (`#contact`)**: Streamlined direct-channel contact hub with one-click email copying (primary and alternate), direct `mailto:` launch, and matched LinkedIn & GitHub profile cards.
 
 ### 2. Persistent Side CascadeRail & Navigation
 - Floating translucent `Navbar` with animated active-section pill (`layoutId`), mobile navigation drawer, and top scroll-progress bar (`ScrollProgress`).
@@ -122,7 +122,7 @@ Layout proportions and typography scale cleanly across handheld devices, standar
 │   │   ├── sections/
 │   │   │   ├── AboutCascadeSection.tsx # Chapter 02: Metrics & backend philosophy pillars
 │   │   │   ├── ArchitectureSection.tsx # Chapter 04: Interactive 6-stage ASP.NET Core pipeline
-│   │   │   ├── ContactSection.tsx      # Chapter 07: One-click copy emails & message composer
+│   │   │   ├── ContactSection.tsx      # Chapter 07: Direct email copy & matched social cards
 │   │   │   ├── HeroSection.tsx         # Chapter 01: Hero narrative & interactive code console
 │   │   │   ├── JourneySection.tsx      # Chapter 05: Scroll-linked timeline, education, cert & languages
 │   │   │   ├── ProjectsSection.tsx     # Chapter 06: MangaProjectApi flagship, 2x2 grid & blueprint modal

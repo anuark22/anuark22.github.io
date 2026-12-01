@@ -100,9 +100,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="absolute inset-0 -z-10 rounded-xl border border-accent/30 bg-accent/15"
                       />
                     )}
-                    <span className="font-mono text-[11px] text-accent/80">
-                      {chapter.number}
-                    </span>
                     <span>{chapter.label}</span>
                   </a>
                 </li>
@@ -210,12 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           : 'text-ink-secondary hover:bg-surface-elevated hover:text-ink'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs text-accent">
-                          {chapter.number}
-                        </span>
-                        <span>{chapter.label}</span>
-                      </span>
+                      <span>{chapter.label}</span>
                       {isActive && (
                         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       )}

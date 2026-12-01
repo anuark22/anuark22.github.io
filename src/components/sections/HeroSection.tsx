@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ArrowDown,
   ArrowRight,
   CheckCircle2,
   Cpu,
   Github,
   Linkedin,
-  MapPin,
   Server,
   Terminal,
 } from 'lucide-react';
@@ -43,23 +41,6 @@ export const HeroSection: React.FC = () => {
             animate="visible"
             className="lg:col-span-6 xl:col-span-6"
           >
-            {/* Status Pill */}
-            <motion.div
-              variants={cascadeItemVariants}
-              className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface/85 px-3.5 py-1.5 text-xs font-medium text-ink-secondary shadow-sm backdrop-blur-md theme-surface"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="font-mono text-ink">{PROFILE.availability}</span>
-              <span className="hidden text-ink-muted sm:inline">·</span>
-              <span className="hidden items-center gap-1 text-ink-muted sm:inline-flex">
-                <MapPin className="h-3 w-3 text-accent" />
-                {PROFILE.location}
-              </span>
-            </motion.div>
-
             {/* Chapter tag */}
             <motion.div
               variants={cascadeItemVariants}
@@ -241,28 +222,6 @@ export const HeroSection: React.FC = () => {
             </div>
           </motion.div>
         </div>
-
-        {/* Cascade Scroll Cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.75, duration: 0.6 }}
-          className="mt-8 flex justify-center lg:mt-10"
-        >
-          <a
-            href="#about"
-            className="group inline-flex flex-col items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted hover:text-accent"
-          >
-            <span>Scroll Cascade</span>
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface/80 text-accent group-hover:border-accent/50 theme-surface"
-            >
-              <ArrowDown className="h-3.5 w-3.5" />
-            </motion.span>
-          </a>
-        </motion.div>
       </div>
     </section>
   );
