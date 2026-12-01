@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --accent-primary: #0284c7;
+  --accent-secondary: #4f46e5;
+  --accent-emerald: #059669;
+  --bg-canvas-rgb: 248 250 252;
+  --bg-surface-rgb: 255 255 255;
+  --bg-surface-2-rgb: 241 245 249;
+  --text-primary-rgb: 15 23 42;
+  --text-secondary-rgb: 71 85 105;
+  --text-muted-rgb: 100 116 139;
+  --accent-primary-rgb: 2 132 199;
+  --accent-secondary-rgb: 79 70 229;
+  --accent-emerald-rgb: 5 150 105;
+  --accent-glow: rgba(2, 132, 199, 0.24);
+  --shadow-color: rgba(15, 23, 42, 0.12);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --spotlight-color: rgba(2, 132, 199, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #070b14;
+  --bg-surface: #0d1424;
+  --bg-surface-2: #111b30;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-emerald: #34d399;
+  --bg-canvas-rgb: 7 11 20;
+  --bg-surface-rgb: 13 20 36;
+  --bg-surface-2-rgb: 17 27 48;
+  --text-primary-rgb: 241 245 249;
+  --text-secondary-rgb: 148 163 184;
+  --text-muted-rgb: 100 116 139;
+  --accent-primary-rgb: 56 189 248;
+  --accent-secondary-rgb: 129 140 248;
+  --accent-emerald-rgb: 52 211 153;
+  --accent-glow: rgba(56, 189, 248, 0.28);
+  --shadow-color: rgba(2, 6, 23, 0.65);
+  --grid-line: rgba(148, 163, 184, 0.055);
+  --spotlight-color: rgba(56, 189, 248, 0.14);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 18.5px;
+  }
+}
+
+@media (min-width: 3200px) {
+  html {
+    font-size: 22px;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.layout-container {
+  width: 100%;
+  max-width: min(92vw, 84rem);
+  margin-inline: auto;
+}
+
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+.glass-panel {
+  background-color: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease;
+}
+
+.theme-surface {
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease;
+}
+
+.spotlight-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  border-radius: 999px;
+  border: 2px solid var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+.code-scrollbar {
+  color-scheme: dark;
+}
+
+.code-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.code-scrollbar::-webkit-scrollbar-track {
+  background: #090f1d;
+}
+
+.code-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  border: 2px solid #090f1d;
+}
+
+.code-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+.code-scrollbar::-webkit-scrollbar-corner {
+  background: #090f1d;
+}

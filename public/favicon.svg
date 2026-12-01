@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="inner" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+  <path d="M18.5 18C15.5 18 14 19.5 14 22.5V28.5C14 30.5 12.6 31.8 10.5 32C12.6 32.2 14 33.5 14 35.5V41.5C14 44.5 15.5 46 18.5 46" stroke="url(#inner)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M45.5 18C48.5 18 50 19.5 50 22.5V28.5C50 30.5 51.4 31.8 53.5 32C51.4 32.2 50 33.5 50 35.5V41.5C50 44.5 48.5 46 45.5 46" stroke="url(#inner)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M24.5 44L32 20L39.5 44M27.2 36.2H36.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
