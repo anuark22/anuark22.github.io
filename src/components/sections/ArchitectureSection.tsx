@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { RotateCw } from 'lucide-react';
 import { PIPELINE_STAGES } from '../../data/portfolioData';
 import {
@@ -11,20 +11,17 @@ import {
 } from '../motion/CascadePrimitives';
 import { CodeBlock } from '../ui/CodeBlock';
 
-const AUTO_CYCLE_MS = 3600;
+const AUTO_CYCLE_MS = 3200;
 
 export const ArchitectureSection: React.FC = () => {
   const explorerRef = useRef<HTMLDivElement | null>(null);
-  const isInView = useInView(explorerRef, { amount: 0.2 });
-  const reduceMotion = useReducedMotion();
+  const isInView = useInView(explorerRef, { amount: 'some' });
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isManuallyPaused, setIsManuallyPaused] = useState<boolean>(false);
 
   const currentStage = PIPELINE_STAGES[activeIndex] ?? PIPELINE_STAGES[0];
-  const isAutoPlaying =
-    isInView && !isHovered && !isManuallyPaused && !reduceMotion;
+  const isAutoPlaying = isInView && !isManuallyPaused;
 
   useEffect(() => {
     if (!isAutoPlaying) return;
@@ -47,13 +44,11 @@ export const ArchitectureSection: React.FC = () => {
       chapterNumber="04"
       chapterLabel="Request Cascade"
       title="How a Request Flows Through My .NET Architecture"
-      subtitle="Watch a request flow automatically across every backend layer—hover or click any stage to pause and inspect its C# implementation at your own pace."
+      subtitle="Watch a request flow automatically across every backend layer—or click any stage to inspect its C# implementation at your own pace."
     >
       {/* Split Cascade Explorer */}
       <div
         ref={explorerRef}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8"
       >
         {/* Left: Vertical Interactive Stage Nodes */}
@@ -116,16 +111,10 @@ export const ArchitectureSection: React.FC = () => {
                 </div>
 
                 {isSelected && isAutoPlaying && (
-                  <motion.span
+                  <span
                     key={`progress-${currentStage.id}`}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{
-                      duration: AUTO_CYCLE_MS / 1000,
-                      ease: 'linear',
-                    }}
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400"
+                    className="animate-pipeline-fill pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400"
                   />
                 )}
               </motion.button>

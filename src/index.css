@@ -178,3 +178,16 @@ body {
 .code-scrollbar::-webkit-scrollbar-corner {
   background: #090f1d;
 }
+
+@keyframes pipeline-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-pipeline-fill {
+  animation: pipeline-fill 3.2s linear forwards;
+}
